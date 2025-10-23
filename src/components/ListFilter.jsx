@@ -1,29 +1,35 @@
-// src/components/ListFilter.jsx
-import { useMemo, useState } from "react";
+import { useMemo, useState, useCallback } from "react";
 
 export default function ListFilter() {
   const [query, setQuery] = useState("");
-  const items = ["react", "vue", "angular", "svelte"];
+  const items = ["Kopi", "Teh", "Susu", "Cokelat", "Air"];
 
-  // ❌ BUG: filter dijalankan setiap render tanpa memo
+  //  BUG VERSION
+  // Fungsi filter inline -> setiap render, seluruh list difilter ulang.
+  /*
+  const filtered = items.filter(i => i.toLowerCase().includes(query.toLowerCase()));
+  */
+
+  //  FIX VERSION
   const filtered = useMemo(
-    () =>
-  items.filter((i) =>
-    i.toLowerCase().includes(query.toLowerCase())
-  ),
-  [query]
-);
+    () => items.filter(i => i.toLowerCase().includes(query.toLowerCase())),
+    [query]
+  );
+
+  const handleChange = useCallback(e => setQuery(e.target.value), []);
 
   return (
-    <div>
+    <div style={{ padding: 16 }}>
+      <h2>List Filter</h2>
       <input
+        type="text"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Cari framework..."
+        onChange={handleChange}
+        placeholder="Cari item..."
       />
       <ul>
-        {filtered.map((item) => (
-          <li key={item}>{item}</li>
+        {filtered.map((item, i) => (
+          <li key={i}>{item}</li>
         ))}
       </ul>
     </div>
