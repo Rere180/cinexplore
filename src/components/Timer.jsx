@@ -1,14 +1,26 @@
-// src/components/Timer.jsx
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function Timer() {
-  const [time, setTime] = useState(0);
+  const [seconds, setSeconds] = useState(0);
 
-  // ❌ Tidak pernah dibersihkan
+  // ❌ BUG VERSION
+  // Interval tidak pernah dihapus ketika komponen di-unmount.
+  /*
   useEffect(() => {
-    const id = setInterval(() => setTime((t) => t + 1), 1000);
+    setInterval(() => setSeconds(s => s + 1), 1000);
+  }, []);
+  */
+
+  // ✅ FIX VERSION
+  useEffect(() => {
+    const id = setInterval(() => setSeconds(s => s + 1), 1000);
     return () => clearInterval(id);
   }, []);
 
-  return <p>Waktu: {time}s</p>;
+  return (
+    <div style={{ padding: 16 }}>
+      <h2>Timer</h2>
+      <p>Elapsed: {seconds}s</p>
+    </div>
+  );
 }
