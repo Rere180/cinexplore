@@ -1,5 +1,14 @@
+// src/components/Timer.jsx
+import { useState, useEffect } from "react";
+
 export default function Timer() {
   const [time, setTime] = useState(0);
-  setInterval(() => setTime(time + 1), 1000); // tanpa cleanup & double render
-  return <h3>Time: {time}</h3>;
+
+  // ❌ Tidak pernah dibersihkan
+  useEffect(() => {
+    const id = setInterval(() => setTime((t) => t + 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return <p>Waktu: {time}s</p>;
 }

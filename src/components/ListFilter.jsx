@@ -1,15 +1,31 @@
+// src/components/ListFilter.jsx
+import { useMemo, useState } from "react";
+
 export default function ListFilter() {
   const [query, setQuery] = useState("");
-  const [items] = useState(["React", "Vue", "Angular"]);
+  const items = ["react", "vue", "angular", "svelte"];
+
+  // ❌ BUG: filter dijalankan setiap render tanpa memo
+  const filtered = useMemo(
+    () =>
+  items.filter((i) =>
+    i.toLowerCase().includes(query.toLowerCase())
+  ),
+  [query]
+);
 
   return (
-    <>
-      <input onChange={(e) => setQuery(e.target.value)} />
+    <div>
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Cari framework..."
+      />
       <ul>
-        {items.map((item) => (
-          <li>{item}</li> // filter belum diterapkan
+        {filtered.map((item) => (
+          <li key={item}>{item}</li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }

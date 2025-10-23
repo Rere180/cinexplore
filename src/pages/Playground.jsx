@@ -1,14 +1,14 @@
 import Counter from "../components/Counter";
 import ListFilter from "../components/ListFilter";
 import Timer from "../components/Timer";
-import ModalExample from "../components/ModalExample";
+import Modal from "../components/Modal";
 import ExpensiveList from "../components/ExpensiveList";
 import ResizeListener from "../components/ResizeListener";
 
 export default function Playground() {
   return (
     <div style={{ padding: 20 }}>
-      <h1>React Playground 🧪</h1>
+      <h1> Bug Hunt Playground </h1>
       <Counter />
       <ListFilter />
       <Timer />
